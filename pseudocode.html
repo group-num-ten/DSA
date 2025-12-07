@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 90px 0 40px; /* Prevent header overlap */
+            background: #0f0f0f;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ffea;
+        }
+
+        /* ===== FIXED HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background: #000000cc;
+            color: #00fff7;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px #00fff7;
+            border-bottom: 2px solid #00fff7;
+            box-shadow: 0 0 15px #00fff7;
+            z-index: 9999;
+        }
+
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            text-decoration: none;
+            padding: 6px 14px;
+            font-size: 12px;
+            border: 2px solid #00ffea;
+            color: #00ffea;
+            border-radius: 6px;
+            box-shadow: 0 0 8px #00ffea;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            background: #00ffea;
+            color: #000;
+            box-shadow: 0 0 15px #00ffea;
+            transform: scale(1.05);
+        }
+
+        /* CONTENT CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #111;
+            border: 2px solid #00ffea;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #00ffea;
+            text-shadow: 0 0 5px #00ffea;
+        }
+
+        h1, h2 {
+            text-shadow:
+                0 0 10px #00ffea,
+                0 0 20px #00ffea;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">⬅ Back</a>
+
+    <div class="header">PSEUDOCODE</div>
+
+    <div class="container">
+        <h1>Pseudocode Examples</h1>
+
+        <div class="container">
+    <h1>Bubble Sort</h1>
+    <p>
+    def bubble_sort(arr): <br>
+        n = len(arr) <br>
+        for i in range(n): <br>
+            for j in range(0, n - i - 1): <br>
+                if arr[j] > arr[j + 1]: <br>
+                    arr[j], arr[j + 1] = arr[j + 1], arr[j] <br>
+        return arr <br>
+    </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Selection Sort</h1>
+        <p>
+    def selection_sort(arr): <br>
+        for i in range(len(arr)): <br>
+            min_index = i <br>
+            for j in range(i + 1, len(arr)): <br>
+                if arr[j] < arr[min_index]: <br>
+                    min_index = j <br>
+            arr[i], arr[min_index] = arr[min_index], arr[i] <br>
+        return arr <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Insertion Sort</h1>
+        <p>
+    def insertion_sort(arr): <br>
+        for i in range(1, len(arr)): <br>
+            key = arr[i] <br>
+            j = i - 1 <br>
+            while j >= 0 and key < arr[j]: <br>
+                arr[j + 1] = arr[j] <br>
+                j -= 1 <br>
+            arr[j + 1] = key <br>
+        return arr <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Binary Search</h1>
+        <p>
+    def binary_search(arr, target): <br>
+        left, right = 0, len(arr) - 1 <br>
+        while left <= right: <br>
+            mid = (left + right) // 2 <br>
+            if arr[mid] == target: <br>
+                return mid <br>
+            elif arr[mid] < target: <br>
+                left = mid + 1 <br>
+            else: <br>
+                right = mid - 1 <br>
+        return -1 <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Linear Search</h1>
+        <p>
+    def linear_search(arr, target): <br>
+        for i in range(len(arr)): <br>
+            if arr[i] == target: <br>
+                return i <br>
+        return -1 <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Merge Sort</h1>
+        <p>
+    def merge_sort(arr): <br>
+        if len(arr) <= 1: <br>
+            return arr <br>
+        mid = len(arr) // 2 <br>
+        left = merge_sort(arr[:mid]) <br>
+        right = merge_sort(arr[mid:]) <br>
+        return merge(left, right) <br><br>
+    def merge(left, right): <br>
+        result = [] <br>
+        i = j = 0 <br>
+        while i < len(left) and j < len(right): <br>
+            if left[i] < right[j]: <br>
+                result.append(left[i]) <br>
+                i += 1 <br>
+            else: <br>
+                result.append(right[j]) <br>
+                j += 1 <br>
+        result.extend(left[i:]) <br>
+        result.extend(right[j:]) <br>
+        return result <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Quick Sort</h1>
+        <p>
+    def quick_sort(arr): <br>
+        if len(arr) <= 1: <br>
+            return arr <br>
+        pivot = arr[len(arr)//2] <br>
+        left = [x for x in arr if x < pivot] <br>
+        mid  = [x for x in arr if x == pivot] <br>
+        right = [x for x in arr if x > pivot] <br>
+        return quick_sort(left) + mid + quick_sort(right) <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Fibonacci Sequence</h1>
+        <p>
+    def fibonacci(n): <br>
+        if n <= 1: <br>
+            return n <br>
+        return fibonacci(n - 1) + fibonacci(n - 2) <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Factorial</h1>
+        <p>
+    def factorial(n): <br>
+        if n == 0: <br>
+            return 1 <br>
+        return n * factorial(n - 1) <br>
+        </p>
+    </div>
+
+    <p> </p>
+
+    <div class="container">
+        <h1>Euclidean Algorithm(GCD)</h1>
+        <p>
+    def gcd(a, b): <br>
+        while b != 0: <br>
+            a, b = b, a % b <br>
+        return a <br>
+            </p>
+        </div>
+        
+    </div>
+
+</body>
+</html>

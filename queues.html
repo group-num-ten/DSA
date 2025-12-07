@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queue Visualizer</title>
+
+<style>
+body {
+    margin:0; padding:0;
+    background:#0f0f0f;
+    font-family:'Courier New', monospace;
+    color:#00ffea;
+}
+
+/* ===== HEADER ===== */
+.header {
+    position: fixed;
+    top:0; left:0;
+    width:100%;
+    padding:15px 0;
+    background:#000000cc;
+    color:#00fff7;
+    font-size:1.6rem;
+    font-weight:bold;
+    text-align:center;
+    letter-spacing:2px;
+    text-shadow:0 0 12px #00fff7;
+    border-bottom:2px solid #00fff7;
+    box-shadow:0 0 15px #00fff7;
+    z-index:9999;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    position: fixed;
+    top:80px; left:20px;
+    text-decoration:none;
+    padding:6px 14px;
+    font-size:12px;
+    border:2px solid #00ffea;
+    color:#00ffea;
+    border-radius:6px;
+    box-shadow:0 0 8px #00ffea;
+    transition:0.3s;
+    z-index:1000;
+    background:transparent;
+}
+.back-btn:hover {
+    background:#00ffea;
+    color:#000;
+    box-shadow:0 0 15px #00ffea;
+    transform:scale(1.05);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    background:#1a1a1a;
+    padding:25px;
+    border:2px solid #00ffea;
+    border-radius:10px;
+    text-align:center;
+    margin:150px auto 50px auto;
+    width:90%;
+    max-width:700px;
+}
+
+h1 { color:#00ffea; margin-bottom:20px; text-shadow:0 0 8px #00ffee; }
+
+/* ===== INPUT & BUTTONS ===== */
+input {
+    padding:8px 12px;
+    margin-right:10px;
+    border:2px solid #00ffea;
+    border-radius:6px;
+    background:#0f0f0f;
+    color:#00ffea;
+    width:150px;
+    font-weight:bold;
+}
+
+button {
+    padding:8px 16px;
+    margin:5px;
+    background:#00ffea;
+    border:none;
+    border-radius:6px;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+button:hover {
+    background:#00bfae;
+    box-shadow:0 0 12px #00ffea;
+}
+
+/* ===== QUEUE VISUAL AREA ===== */
+#queue-container {
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.queue-box {
+    width:60px;
+    height:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    background:#00ffea;
+    color:#000;
+    border-radius:8px;
+    box-shadow:0 0 10px #00ffea;
+    transition:0.2s;
+}
+
+.queue-box:hover {
+    transform:scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Data Structures Visualizer</div>
+<a href="datastructures.html" class="back-btn">⬅ Back</a>
+
+<div class="container">
+    <h1>QUEUES</h1>
+
+    <input type="number" id="queue-value" placeholder="Enter number">
+    <button onclick="enqueue()">Enqueue</button>
+    <button onclick="dequeue()">Dequeue</button>
+
+    <div id="queue-container"></div>
+</div>
+
+<script>
+let queue = [];
+
+/* RENDER QUEUE */
+function renderQueue(){
+    const c = document.getElementById('queue-container');
+    c.innerHTML = '';
+    queue.forEach(v => {
+        const box = document.createElement('div');
+        box.className = 'queue-box';
+        box.textContent = v;
+        c.appendChild(box);
+    });
+}
+
+/* ENQUEUE */
+function enqueue(){
+    const v = document.getElementById('queue-value').value;
+    if(v !== ''){
+        queue.push(Number(v));
+        renderQueue();
+    }
+}
+
+/* DEQUEUE */
+function dequeue(){
+    if(queue.length > 0){
+        queue.shift();
+        renderQueue();
+    }
+}
+</script>
+
+</body>
+</html>

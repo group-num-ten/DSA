@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 90px 0 40px; /* Prevent header overlap */
+            background: #0f0f0f;
+            font-family: 'Courier New', Courier, monospace;
+            color: #00ffea;
+        }
+
+        /* ===== FIXED HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background: #000000cc;
+            color: #00fff7;
+            font-size: 1.6rem;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px #00fff7;
+            border-bottom: 2px solid #00fff7;
+            box-shadow: 0 0 15px #00fff7;
+            z-index: 9999;
+        }
+
+
+        /* BACK BUTTON */
+        .back-btn {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            text-decoration: none;
+            padding: 6px 14px;
+            font-size: 12px;
+            border: 2px solid #00ffea;
+            color: #00ffea;
+            border-radius: 6px;
+            box-shadow: 0 0 8px #00ffea;
+            transition: 0.3s;
+            z-index: 1000;
+        }
+
+        .back-btn:hover {
+            background: #00ffea;
+            color: #000;
+            box-shadow: 0 0 15px #00ffea;
+            transform: scale(1.05);
+        }
+
+        /* CONTENT CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #111;
+            border: 2px solid #00ffea;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px #00ffea;
+            text-shadow: 0 0 5px #00ffea;
+        }
+
+        h1, h2 {
+            text-shadow:
+                0 0 10px #00ffea,
+                0 0 20px #00ffea;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">⬅ Back</a>
+
+    <div class="header">ALGORITHMS</div>
+
+    <div class="container">
+        <h1>10 Important Algorithms</h1>
+
+            <p>Bubble Sort</p>
+            <p>Selection Sort</p>
+            <p>Insertion Sort</p>
+            <p>Binary Search</p>
+            <p>Linear Search</p>
+            <p>Merge Sort</p>
+            <p>Quick Sort</p>
+            <p>Fibonacci Sequence</p>
+            <p>factorial</p>
+            <p>Euclidean Algorithm (GCD)</p>
+        </ul>
+    </div>
+
+</body>
+</html>

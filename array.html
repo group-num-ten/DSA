@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Array Visualizer</title>
+<style>
+body { margin:0; padding:0; background:#0f0f0f; font-family:'Courier New', monospace; color:#00ffea; }
+.header { position: fixed; top:0; left:0; width:100%; padding:15px 0; background:#000000cc; color:#00fff7; font-size:1.6rem; font-weight:bold; text-align:center; letter-spacing:2px; text-shadow:0 0 12px #00fff7; border-bottom:2px solid #00fff7; box-shadow:0 0 15px #00fff7; z-index:9999; }
+.back-btn { position: fixed; top:80px; left:20px; text-decoration:none; padding:6px 14px; font-size:12px; border:2px solid #00ffea; color:#00ffea; border-radius:6px; box-shadow:0 0 8px #00ffea; transition:0.3s; z-index:1000; background:transparent; }
+.back-btn:hover { background:#00ffea; color:#000; box-shadow:0 0 15px #00ffea; transform:scale(1.05); }
+.container { background:#1a1a1a; padding:20px; border:2px solid #00ffea; border-radius:10px; text-align:center; margin:150px auto 50px auto; width:90%; max-width:700px; }
+h1 { color:#00ffea; }
+
+input { padding:5px 10px; margin-top:10px; border:1px solid #00ffea; border-radius:5px; background:#0f0f0f; color:#00ffea; }
+
+button { padding:8px 18px; margin:8px; background:#00ffea; border:none; border-radius:5px; color:#0f0f0f; font-weight:bold; cursor:pointer; }
+button:hover { background:#00bfae; }
+
+#array-container { 
+    display:flex; 
+    gap:10px; 
+    margin-top:20px; 
+    flex-wrap: wrap; 
+    justify-content:center; 
+}
+.array-box { 
+    width:50px; 
+    height:50px; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    font-weight:bold; 
+    background:#00ffea; 
+    color:#0f0f0f; 
+    border-radius:5px; 
+}
+
+.output-box {
+    margin-top:30px;
+    width:96%;
+    background:#e6e6e6;
+    color:#000;
+    padding:15px;
+    border-radius:6px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="header">Data Structures Visualizer</div>
+<a href="datastructures.html" class="back-btn">⬅ Back</a>
+
+<div class="container">
+    <h1>Array Visualizer</h1>
+
+    <input type="number" id="array-value" placeholder="Enter Value">
+
+    <br>
+
+    <button onclick="insertValue()">Insert</button>
+    <button onclick="deleteLast()">Delete Last</button>
+    <button onclick="deleteAll()">Delete All</button>
+    <button onclick="searchValue()">Search</button>
+
+    <h3>Array Visualization:</h3>
+    <div id="array-container"></div>
+
+    <div class="output-box" id="output">Output will appear here...</div>
+</div>
+
+<script>
+let array = [];
+
+function renderArray() {
+    const c = document.getElementById("array-container");
+    c.innerHTML = "";
+
+    array.forEach(value => {
+        const box = document.createElement("div");
+        box.className = "array-box";
+        box.textContent = value;
+        c.appendChild(box);
+    });
+}
+
+function setOutput(text) {
+    document.getElementById("output").textContent = text;
+}
+
+function insertValue() {
+    const value = document.getElementById("array-value").value;
+
+    if (value === "") {
+        setOutput("Please enter a number before inserting.");
+        return;
+    }
+
+    array.push(Number(value));
+    renderArray();
+    setOutput(`Inserted ${value} into the array.`);
+}
+
+function deleteLast() {
+    if (array.length === 0) {
+        setOutput("Array is already empty.");
+        return;
+    }
+
+    const removed = array.pop();
+    renderArray();
+    setOutput(`Deleted last value: ${removed}`);
+}
+
+function deleteAll() {
+    array = [];
+    renderArray();
+    setOutput("All values have been deleted.");
+}
+
+function searchValue() {
+    const value = Number(document.getElementById("array-value").value);
+
+    if (isNaN(value)) {
+        setOutput("Enter a number to search.");
+        return;
+    }
+
+    const index = array.indexOf(value);
+
+    if (index === -1) {
+        setOutput(`${value} was not found in the array.`);
+    } else {
+        setOutput(`${value} found at index ${index}.`);
+    }
+}
+</script>
+
+</body>
+</html>

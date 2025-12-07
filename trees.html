@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binary Tree Visualizer</title>
+
+<style>
+body {
+    margin:0; padding:0;
+    background:#0f0f0f;
+    font-family:'Courier New', monospace;
+    color:#00ffea;
+}
+
+/* ===== HEADER ===== */
+.header {
+    position: fixed;
+    top:0; left:0;
+    width:100%;
+    padding:15px 0;
+    background:#000000cc;
+    color:#00fff7;
+    font-size:1.6rem;
+    font-weight:bold;
+    text-align:center;
+    letter-spacing:2px;
+    text-shadow:0 0 12px #00fff7;
+    border-bottom:2px solid #00fff7;
+    box-shadow:0 0 15px #00fff7;
+    z-index:9999;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+    position: fixed;
+    top:80px; left:20px;
+    text-decoration:none;
+    padding:6px 14px;
+    font-size:12px;
+    border:2px solid #00ffea;
+    color:#00ffea;
+    border-radius:6px;
+    box-shadow:0 0 8px #00ffea;
+    transition:0.3s;
+    z-index:1000;
+    background:transparent;
+}
+.back-btn:hover {
+    background:#00ffea;
+    color:#000;
+    box-shadow:0 0 15px #00ffea;
+    transform:scale(1.05);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    background:#1a1a1a;
+    padding:20px;
+    border:2px solid #00ffea;
+    border-radius:10px;
+    text-align:center;
+    margin:150px auto 40px auto;
+    width:90%;
+    max-width:900px;
+}
+
+/* ===== BUTTON STYLE ===== */
+.btn {
+    padding:8px 15px;
+    background:#00ffea;
+    border:none;
+    border-radius:6px;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+    margin:5px;
+}
+.btn:hover {
+    transform:scale(1.05);
+    box-shadow:0 0 12px #00ffea;
+}
+
+/* ===== INPUT ===== */
+input {
+    padding:8px;
+    border:2px solid #00ffea;
+    border-radius:6px;
+    background:#0f0f0f;
+    color:#00ffea;
+    width:120px;
+}
+
+/* ===== TREE CANVAS AREA ===== */
+#treeCanvas {
+    width:100%;
+    height:500px;
+    background:#0e0e0e;
+    border:2px solid #00ffea;
+    border-radius:10px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Data Structures Visualizer</div>
+<a href="datastructures.html" class="back-btn">⬅ Back</a>
+
+<div class="container">
+    <h1>TREES</h1>
+
+    <input type="number" id="valueInput" placeholder="Enter number">
+    <button class="btn" onclick="insertValue()">Insert</button>
+    <button class="btn" onclick="clearTree()">Clear</button>
+
+    <canvas id="treeCanvas"></canvas>
+</div>
+
+<script>
+/* ===== NODE CLASS ===== */
+class Node {
+    constructor(v){
+        this.value = v;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+let root = null;
+
+/* ===== INSERT INTO BST ===== */
+function insert(root, value){
+    if(root == null) return new Node(value);
+    if(value < root.value) root.left = insert(root.left, value);
+    else root.right = insert(root.right, value);
+    return root;
+}
+
+function insertValue(){
+    let v = Number(document.getElementById("valueInput").value);
+    if(v === "") return;
+    root = insert(root, v);
+    drawTree();
+}
+
+/* ===== CLEAR TREE ===== */
+function clearTree(){
+    root = null;
+    drawTree();
+}
+
+/* ===== DRAW TREE USING CANVAS ===== */
+const canvas = document.getElementById("treeCanvas");
+const ctx = canvas.getContext("2d");
+
+function drawNode(node, x, y, level){
+    if(!node) return;
+    
+    ctx.fillStyle = "#00ffea";
+    ctx.strokeStyle = "#00ffea";
+    ctx.lineWidth = 2;
+
+    let radius = 20;
+
+    /* Draw connections */
+    let offset = 120 - level * 10;
+
+    if(node.left){
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - offset, y + 80);
+        ctx.stroke();
+    }
+
+    if(node.right){
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + offset, y + 80);
+        ctx.stroke();
+    }
+
+    /* Draw node circle */
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    /* Value */
+    ctx.fillText(node.value, x - 6, y + 4);
+
+    /* Recursively draw children */
+    drawNode(node.left,  x - offset, y + 80, level + 1);
+    drawNode(node.right, x + offset, y + 80, level + 1);
+}
+
+function drawTree(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    canvas.width  = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+
+    if(root){
+        drawNode(root, canvas.width / 2, 50, 1);
+    }
+}
+
+drawTree();
+</script>
+
+</body>
+</html>
