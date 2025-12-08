@@ -13,7 +13,6 @@ body {
     color:#00ffea;
 }
 
-/* ===== HEADER ===== */
 .header {
     position: fixed;
     top:0; left:0;
@@ -31,7 +30,6 @@ body {
     z-index:9999;
 }
 
-/* ===== BACK BUTTON ===== */
 .back-btn {
     position: fixed;
     top:80px; left:20px;
@@ -53,7 +51,6 @@ body {
     transform:scale(1.05);
 }
 
-/* ===== MAIN CONTAINER ===== */
 .container {
     background:#1a1a1a;
     padding:20px;
@@ -65,7 +62,6 @@ body {
     max-width:900px;
 }
 
-/* ===== BUTTON STYLE ===== */
 .btn {
     padding:8px 15px;
     background:#00ffea;
@@ -82,7 +78,6 @@ body {
     box-shadow:0 0 12px #00ffea;
 }
 
-/* ===== INPUT ===== */
 input {
     padding:8px;
     border:2px solid #00ffea;
@@ -92,7 +87,6 @@ input {
     width:120px;
 }
 
-/* ===== TREE CANVAS AREA ===== */
 #treeCanvas {
     width:100%;
     height:500px;
@@ -100,6 +94,16 @@ input {
     border:2px solid #00ffea;
     border-radius:10px;
     margin-top:20px;
+}
+
+.output-box {
+    margin-top:20px;
+    padding:10px;
+    background:#0f0f0f;
+    border:2px solid #00ffea;
+    border-radius:8px;
+    color:#00ffea;
+    min-height:40px;
 }
 </style>
 </head>
@@ -116,11 +120,18 @@ input {
     <button class="btn" onclick="insertValue()">Insert</button>
     <button class="btn" onclick="clearTree()">Clear</button>
 
+    <br><br>
+
+    <button class="btn" onclick="showInorder()">Inorder</button>
+    <button class="btn" onclick="showPreorder()">Preorder</button>
+    <button class="btn" onclick="showPostorder()">Postorder</button>
+
+    <div class="output-box" id="outputBox">Traversal Output: </div>
+
     <canvas id="treeCanvas"></canvas>
 </div>
 
 <script>
-/* ===== NODE CLASS ===== */
 class Node {
     constructor(v){
         this.value = v;
@@ -131,7 +142,6 @@ class Node {
 
 let root = null;
 
-/* ===== INSERT INTO BST ===== */
 function insert(root, value){
     if(root == null) return new Node(value);
     if(value < root.value) root.left = insert(root.left, value);
@@ -140,19 +150,61 @@ function insert(root, value){
 }
 
 function insertValue(){
-    let v = Number(document.getElementById("valueInput").value);
+    let v = document.getElementById("valueInput").value;
     if(v === "") return;
-    root = insert(root, v);
+    root = insert(root, Number(v));
     drawTree();
 }
 
-/* ===== CLEAR TREE ===== */
 function clearTree(){
     root = null;
+    document.getElementById("outputBox").innerText = "Traversal Output: ";
     drawTree();
 }
 
-/* ===== DRAW TREE USING CANVAS ===== */
+/* ===== Tree Traversal Functions ===== */
+
+function inorder(node, arr){
+    if(!node) return;
+    inorder(node.left, arr);
+    arr.push(node.value);
+    inorder(node.right, arr);
+}
+
+function preorder(node, arr){
+    if(!node) return;
+    arr.push(node.value);
+    preorder(node.left, arr);
+    preorder(node.right, arr);
+}
+
+function postorder(node, arr){
+    if(!node) return;
+    postorder(node.left, arr);
+    postorder(node.right, arr);
+    arr.push(node.value);
+}
+
+function showInorder(){
+    let result = [];
+    inorder(root, result);
+    document.getElementById("outputBox").innerText = "Inorder: " + result.join(", ");
+}
+
+function showPreorder(){
+    let result = [];
+    preorder(root, result);
+    document.getElementById("outputBox").innerText = "Preorder: " + result.join(", ");
+}
+
+function showPostorder(){
+    let result = [];
+    postorder(root, result);
+    document.getElementById("outputBox").innerText = "Postorder: " + result.join(", ");
+}
+
+/* ===== Drawing Tree ===== */
+
 const canvas = document.getElementById("treeCanvas");
 const ctx = canvas.getContext("2d");
 
@@ -164,8 +216,6 @@ function drawNode(node, x, y, level){
     ctx.lineWidth = 2;
 
     let radius = 20;
-
-    /* Draw connections */
     let offset = 120 - level * 10;
 
     if(node.left){
@@ -182,15 +232,12 @@ function drawNode(node, x, y, level){
         ctx.stroke();
     }
 
-    /* Draw node circle */
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.stroke();
 
-    /* Value */
     ctx.fillText(node.value, x - 6, y + 4);
 
-    /* Recursively draw children */
     drawNode(node.left,  x - offset, y + 80, level + 1);
     drawNode(node.right, x + offset, y + 80, level + 1);
 }
